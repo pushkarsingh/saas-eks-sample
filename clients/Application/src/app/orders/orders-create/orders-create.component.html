@@ -16,7 +16,7 @@
               class="form-control"
               placeholder="Enter product name.."
               autocomplete="productname"
-            />
+              />
             <span class="help-block">Please enter the product name</span>
           </div>
           <table class="table table-sm">
@@ -30,22 +30,24 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let op of orderProducts">
-                <td><span
-                     popover="ID: {{op.product.productId}}"
-                     [outsideClick]="true"
-                     triggers="mouseenter" class="dottedUnderline"
+              @for (op of orderProducts; track op) {
+                <tr>
+                  <td><span
+                    popover="ID: {{op.product.productId}}"
+                    [outsideClick]="true"
+                    triggers="mouseenter" class="dottedUnderline"
                   >{{op.product.name}}</span></td>
-                <td>{{op.product.price | currency}}</td>
-                <td>{{op.quantity || 0}}</td>
-                <td>
-                  <button class="btn btn-primary" (click)="add(op)"><i class="fa fa-plus"></i></button>
-                  <button class="ml-3 btn btn-danger" (click)="remove(op)"><i class ="fa fa-minus"></i></button>
-                </td>
-              </tr>
+                  <td>{{op.product.price | currency}}</td>
+                  <td>{{op.quantity || 0}}</td>
+                  <td>
+                    <button class="btn btn-primary" (click)="add(op)"><i class="fa fa-plus"></i></button>
+                    <button class="ml-3 btn btn-danger" (click)="remove(op)"><i class ="fa fa-minus"></i></button>
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
-          </form>
+        </form>
       </div>
       <div class="card-footer">
         <button type="edit" (click)="submit()" [disabled]="!orderForm.valid" class="btn btn-sm btn-primary">

@@ -14,16 +14,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let product of products | async">
-              <td><a popover="ID: {{product.productId}}"
-                [outsideClick]="true"
-                triggers="mouseenter"
-                class="link"
-                routerLink="/products/edit/{{product.productId}}"
+            @for (product of products | async; track product) {
+              <tr>
+                <td><a popover="ID: {{product.productId}}"
+                  [outsideClick]="true"
+                  triggers="mouseenter"
+                  class="link"
+                  routerLink="/products/edit/{{product.productId}}"
                 >{{product.name}}</a></td>
-              <td>{{product.price | currency}}</td>
-              <td>{{product.pictureUrl}}</td>
-            </tr>
+                <td>{{product.price | currency}}</td>
+                <td>{{product.pictureUrl}}</td>
+              </tr>
+            }
           </tbody>
         </table>
         <div class="row">
