@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 
@@ -27,12 +27,12 @@ import { environment } from '../../environments/environment';
   ]
 })
 export class CreateComponent implements OnInit {
-  form: FormGroup;
+  form: UntypedFormGroup;
   submitting = false;
   error = false;
   success = false;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private http: HttpClient) { }
 
   ngOnInit(): void {

@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ProductService } from '../product.service';
 
@@ -28,9 +28,9 @@ export class ProductCreateComponent implements OnInit {
   constructor(
     private router: Router,
     private productSvc: ProductService,
-    private fb: FormBuilder
+    private fb: UntypedFormBuilder
   ) {}
-  productForm: FormGroup;
+  productForm: UntypedFormGroup;
   files: File[];
 
   ngOnInit(): void {
