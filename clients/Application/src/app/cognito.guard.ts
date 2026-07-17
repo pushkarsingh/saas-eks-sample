@@ -33,7 +33,8 @@ export class CognitoGuard implements CanActivate {
       }
       return of(true);
       return this.oidcSecurityService.isAuthenticated$.pipe(
-          map((isAuthorized: boolean) => {
+          map((result) => {
+              const isAuthorized = result.isAuthenticated;
               console.log('AuthorizationGuard, canActivate isAuthorized: ' + isAuthorized);
               if (!isAuthorized) {
                   this.router.navigate(['/unauthorized']);

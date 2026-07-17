@@ -15,8 +15,9 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { Component, OnInit } from '@angular/core';
-import { OidcClientNotification, OidcSecurityService, PublicConfiguration } from 'angular-auth-oidc-client';
+import { OidcSecurityService, OpenIdConfiguration } from 'angular-auth-oidc-client';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Component({
   selector: 'app-login-info',
@@ -24,24 +25,22 @@ import { Observable } from 'rxjs';
   styleUrls: ['login-info.component.scss']
 })
 export class LoginInfoComponent implements OnInit {
-  configuration: PublicConfiguration;
-  userDataChanged$: Observable<OidcClientNotification<any>>;
+  configuration$: Observable<OpenIdConfiguration>;
   userData$: Observable<any>;
   isAuthenticated$: Observable<boolean>;
   checkSessionChanged$: Observable<boolean>;
-  checkSessionChanged: any;
-  idToken: any;
-  accessToken: any;
+  idToken$: Observable<string>;
+  accessToken$: Observable<string>;
 
   constructor(public oidcSecurityService: OidcSecurityService) {}
 
   ngOnInit() {
-      this.configuration = this.oidcSecurityService.configuration;
-      this.userData$ = this.oidcSecurityService.userData$;
-      this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$;
+      this.configuration$ = this.oidcSecurityService.getConfiguration();
+      this.userData$ = this.oidcSecurityService.userData$.pipe(map((result) => result.userData));
+      this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$.pipe(map((result) => result.isAuthenticated));
       this.checkSessionChanged$ = this.oidcSecurityService.checkSessionChanged$;
-      this.idToken = this.oidcSecurityService.getIdToken()?.trim();
-      this.accessToken = this.oidcSecurityService.getToken()?.trim();
+      this.idToken$ = this.oidcSecurityService.getIdToken();
+      this.accessToken$ = this.oidcSecurityService.getAccessToken();
     }
 
   login() {
@@ -52,6 +51,6 @@ export class LoginInfoComponent implements OnInit {
       this.oidcSecurityService.forceRefreshSession().subscribe((result) => console.warn(result));
   }
   logout() {
-      this.oidcSecurityService.logoff();
+      this.oidcSecurityService.logoff().subscribe(() => {});
   }
 }
