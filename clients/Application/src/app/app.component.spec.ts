@@ -16,14 +16,28 @@
  */
 import { RouterTestingModule } from '@angular/router/testing';
 import { TestBed, async } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { OidcSecurityService, PublicEventsService } from 'angular-auth-oidc-client';
 import { AppComponent } from './app.component';
+
+const oidcSecurityServiceStub = {
+  checkAuth: () => of(false)
+};
+const publicEventsServiceStub = {
+  registerForEvents: () => of()
+};
+
 describe('AppComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [
         AppComponent
       ],
-      imports: [ RouterTestingModule ]
+      imports: [ RouterTestingModule ],
+      providers: [
+        { provide: OidcSecurityService, useValue: oidcSecurityServiceStub },
+        { provide: PublicEventsService, useValue: publicEventsServiceStub }
+      ]
     }).compileComponents();
   }));
   it('should create the app', async(() => {
