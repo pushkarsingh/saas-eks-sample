@@ -32,17 +32,13 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
 
 
 
-@NgModule({ declarations: [
-        AppComponent,
-        LandingComponent,
-        RegisterComponent
-    ],
-    bootstrap: [AppComponent], imports: [AlertModule,
+@NgModule({ declarations: [AppComponent], bootstrap: [AppComponent], imports: [AlertModule,
         AppRoutingModule,
         BrowserAnimationsModule,
         BrowserModule,
         CarouselModule,
         CollapseModule,
         FormsModule,
-        ReactiveFormsModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
+        ReactiveFormsModule, LandingComponent,
+        RegisterComponent], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }

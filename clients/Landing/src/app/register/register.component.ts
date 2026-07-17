@@ -15,24 +15,27 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { environment } from 'src/environments/environment';
+import { AlertComponent } from 'ngx-bootstrap/alert';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
     selector: 'app-register',
     templateUrl: './register.component.html',
-    standalone: false
+    imports: [AlertComponent, FormsModule, ReactiveFormsModule, NgClass, RouterLink]
 })
 export class RegisterComponent implements OnInit {
+  private fb = inject(UntypedFormBuilder);
+  private http = inject(HttpClient);
+
   form: UntypedFormGroup;
   submitting = false;
   error = false;
   success = false;
-
-  constructor(private fb: UntypedFormBuilder,
-              private http: HttpClient) { }
 
   ngOnInit(): void {
     this.form = this.fb.group({
