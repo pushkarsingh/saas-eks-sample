@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
@@ -33,8 +33,8 @@ export class ProductEditComponent implements OnInit {
   constructor(private route: ActivatedRoute,
               private router: Router,
               private productSvc: ProductService,
-              private fb: FormBuilder) { }
-  productForm: FormGroup;
+              private fb: UntypedFormBuilder) { }
+  productForm: UntypedFormGroup;
   product$: Observable<Product>;
   productId$: Observable<string>;
   files: File[];
