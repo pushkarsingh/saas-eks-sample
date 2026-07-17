@@ -95,18 +95,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Landing:build"
+            "buildTarget": "Landing:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "Landing:build:production"
+              "buildTarget": "Landing:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Landing:build"
+            "buildTarget": "Landing:build"
           }
         },
         "test": {
