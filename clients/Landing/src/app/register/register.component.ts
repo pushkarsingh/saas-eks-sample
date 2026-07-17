@@ -57,19 +57,19 @@ export class RegisterComponent implements OnInit {
 
     this.submitting = true;
     this.http.post(API_URL, user)
-    .subscribe(
-      val => {
+    .subscribe({
+      next: () => {
         this.submitting = false;
         this.success = true;
         this.error = false;
       },
-      err => {
+      error: (err) => {
         this.submitting = false;
         this.success = false;
         this.error = true;
         console.log(err);
       }
-    );
+    });
   }
 
   isFieldInvalid(field: string) {
@@ -87,7 +87,7 @@ export class RegisterComponent implements OnInit {
     return this.hasError(field, 'required');
   }
 
-  hasError(field: string, error: any) {
+  hasError(field: string, error: string) {
     const formField = this.form.get(field);
     return !!formField.errors[error];
   }

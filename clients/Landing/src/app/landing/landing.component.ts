@@ -14,7 +14,7 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { AfterViewChecked, Component, ElementRef, OnInit, Renderer2, ViewChild, inject } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, Renderer2, ViewChild, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CollapseDirective } from 'ngx-bootstrap/collapse';
 import { Observable } from 'rxjs';
@@ -28,7 +28,7 @@ import { CarouselComponent, SlideComponent } from 'ngx-bootstrap/carousel';
     ],
     imports: [CollapseDirective, RouterLink, CarouselComponent, SlideComponent]
 })
-export class LandingComponent implements OnInit, AfterViewChecked {
+export class LandingComponent implements AfterViewChecked {
   private renderer = inject(Renderer2);
   private router = inject(Router);
 
@@ -52,9 +52,6 @@ export class LandingComponent implements OnInit, AfterViewChecked {
 
   @ViewChild(CollapseDirective, { read: ElementRef, static: false }) collapse !: CollapseDirective;
   collapseRef;
-
-  ngOnInit() {
-  }
 
   ngAfterViewChecked(): void {
     this.collapseRef = this.collapse;
