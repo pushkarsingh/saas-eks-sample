@@ -55,52 +55,45 @@ import { AppRoutingModule } from './app.routing';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { configureAuth } from './views/auth/configure-auth';
 import { UnauthorizedComponent } from './views/error/unauthorized.component';
 import { httpInterceptorProviders } from './interceptors';
 
-@NgModule({
-  imports: [
-    AppAsideModule,
-    AppBreadcrumbModule.forRoot(),
-    AppFooterModule,
-    AppHeaderModule,
-    AppRoutingModule,
-    AppSidebarModule,
-    AuthModule.forRoot(),
-    BrowserAnimationsModule,
-    BrowserModule,
-    BsDropdownModule.forRoot(),
-    ChartsModule,
-    HttpClientModule,
-    PerfectScrollbarModule,
-    TabsModule.forRoot(),
-  ],
-  declarations: [
-    AppComponent,
-    ...APP_CONTAINERS,
-    P404Component,
-    P500Component,
-    UnauthorizedComponent,
-  ],
-  providers: [
-    OidcConfigService,
-    {
-        provide: APP_INITIALIZER,
-        useFactory: configureAuth,
-        deps: [OidcConfigService],
-        multi: true,
-    },
-    {
-      provide: LocationStrategy,
-      useClass: HashLocationStrategy,
-    },
-    HttpClientModule,
-    httpInterceptorProviders,
-  ],
-  bootstrap: [ AppComponent ]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        ...APP_CONTAINERS,
+        P404Component,
+        P500Component,
+        UnauthorizedComponent,
+    ],
+    bootstrap: [AppComponent], imports: [AppAsideModule,
+        AppBreadcrumbModule.forRoot(),
+        AppFooterModule,
+        AppHeaderModule,
+        AppRoutingModule,
+        AppSidebarModule,
+        AuthModule.forRoot(),
+        BrowserAnimationsModule,
+        BrowserModule,
+        BsDropdownModule.forRoot(),
+        ChartsModule,
+        PerfectScrollbarModule,
+        TabsModule.forRoot()], providers: [
+        OidcConfigService,
+        {
+            provide: APP_INITIALIZER,
+            useFactory: configureAuth,
+            deps: [OidcConfigService],
+            multi: true,
+        },
+        {
+            provide: LocationStrategy,
+            useClass: HashLocationStrategy,
+        },
+        httpInterceptorProviders,
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule {
   constructor(private readonly eventService: PublicEventsService) {
     this.eventService
