@@ -18,9 +18,9 @@ LANDING_SITE_BUCKET=$(aws cloudformation list-exports --query "Exports[?Name=='$
 
 export NVM_DIR=$HOME/.nvm;
 source $NVM_DIR/nvm.sh;
-nvm install 12.16
-nvm use 12.16
-npm install @angular/cli@9.1.0
+nvm install 20
+nvm use 20
+npm install @angular/cli@17
 
 sh ./resources/build_and_upload_admin_site.sh ${STACK_NAME} $ADMIN_SITE_BUCKET $DOMAINNAME
 sh ./resources/build_and_upload_app_site.sh $APP_SITE_BUCKET $DOMAINNAME

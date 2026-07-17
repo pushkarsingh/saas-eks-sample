@@ -55,10 +55,10 @@ echo 'export ALB_INGRESS_VERSION="v1.1.8"' >>  ~/.bash_profile
 
 rm -vf ${HOME}/.aws/credentials
 
-echo "Installing Node and Angular"
-nvm install 12.16
-nvm use 12.16
-npm install -g @angular/cli@9.1.0
+echo "Installing Node 20 LTS and Angular CLI 17"
+nvm install 20
+nvm use 20
+npm install -g @angular/cli@17
 
 echo "Generating a new key. Hit ENTER three times when prompted to accept the defaults"
 ssh-keygen
