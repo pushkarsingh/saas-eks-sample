@@ -1,9 +1,13 @@
-<alert type="danger" *ngIf="error" [dismissible]="true">
-  <strong>Oh snap!</strong> There was an error provisioning your tenant.
-</alert>
-<alert type="success" *ngIf="success" [dismissible]="true">
-  <strong>Success!</strong> Sucessfully provisioned your tenant.
-</alert>
+@if (error) {
+  <alert type="danger" [dismissible]="true">
+    <strong>Oh snap!</strong> There was an error provisioning your tenant.
+  </alert>
+}
+@if (success) {
+  <alert type="success" [dismissible]="true">
+    <strong>Success!</strong> Sucessfully provisioned your tenant.
+  </alert>
+}
 <div class="app-body">
   <main class="main d-flex align-items-center">
     <div class="container">
@@ -30,16 +34,19 @@
                       placeholder="Full Name"
                       [ngClass]="displayFieldCss('name')"
                       required
-                    />
+                      />
                   </div>
-                  <div
-                    *ngIf="isFieldInvalid('name')"
-                    class="alert alert-danger"
-                  >
-                    <div *ngIf="hasRequiredError('name')">
-                      Name is required.
+                  @if (isFieldInvalid('name')) {
+                    <div
+                      class="alert alert-danger"
+                      >
+                      @if (hasRequiredError('name')) {
+                        <div>
+                          Name is required.
+                        </div>
+                      }
                     </div>
-                  </div>
+                  }
                 </div>
                 <div class="form-group">
                   <div class="input-group">
@@ -57,19 +64,24 @@
                       placeholder="Email"
                       [ngClass]="displayFieldCss('email')"
                       required
-                    />
+                      />
                   </div>
-                  <div
-                    *ngIf="isFieldInvalid('email')"
-                    class="alert alert-danger"
-                  >
-                    <div *ngIf="hasRequiredError('email')">
-                      Email is required.
+                  @if (isFieldInvalid('email')) {
+                    <div
+                      class="alert alert-danger"
+                      >
+                      @if (hasRequiredError('email')) {
+                        <div>
+                          Email is required.
+                        </div>
+                      }
+                      @if (hasError('email', 'email')) {
+                        <div>
+                          Email is invalid.
+                        </div>
+                      }
                     </div>
-                    <div *ngIf="hasError('email', 'email')">
-                      Email is invalid.
-                    </div>
-                  </div>
+                  }
                 </div>
                 <div class="form-group">
                   <div class="input-group">
@@ -87,7 +99,7 @@
                       placeholder="Enter Company Name"
                       [ngClass]="displayFieldCss('companyName')"
                       required
-                    />
+                      />
                   </div>
                 </div>
                 <div class="form-group">
@@ -100,22 +112,23 @@
                     placeholder="Select Plan"
                     [ngClass]="displayFieldCss('plan')"
                     required
-                  >
+                    >
                     <option>Select one...</option>
                     <option value="basic">Basic</option>
                     <option value="standard">Standard</option>
                     <option value="premium">Premium</option>
                     <option value="platinum">Platinum</option>
                   </select>
-                  <div
-                    class="animated fadeIn text-center mt-3"
-                    *ngIf="!!form.value['companyName']"
-                  >
-                    <span>Your application will be hosted at</span>
-                    <div class="text-muted">
-                      <a href="">{{ getTenantUrl() }}</a>
+                  @if (!!form.value['companyName']) {
+                    <div
+                      class="animated fadeIn text-center mt-3"
+                      >
+                      <span>Your application will be hosted at</span>
+                      <div class="text-muted">
+                        <a href="">{{ getTenantUrl() }}</a>
+                      </div>
                     </div>
-                  </div>
+                  }
                 </div>
               </form>
             </div>
@@ -126,7 +139,7 @@
                     class="btn btn-block btn-primary"
                     (click)="onSubmit()"
                     type="button"
-                  >
+                    >
                     <span>Create</span>
                   </button>
                 </div>
@@ -135,7 +148,7 @@
                     class="btn btn-block btn-danger"
                     routerLink="/landing"
                     type="button"
-                  >
+                    >
                     <span>Cancel</span>
                   </button>
                 </div>

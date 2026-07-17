@@ -41,8 +41,8 @@ import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http'
         AppRoutingModule,
         BrowserAnimationsModule,
         BrowserModule,
-        CarouselModule.forRoot(),
-        CollapseModule.forRoot(),
+        CarouselModule,
+        CollapseModule,
         FormsModule,
         ReactiveFormsModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
