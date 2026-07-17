@@ -31,4 +31,6 @@ public interface ProductService {
 	List<Product> getProducts(String tenantId);
 
 	void delete(Product product);
+
+	double getDiscountedTotal(String productId, String tenantId, int quantity);
 }

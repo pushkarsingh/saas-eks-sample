@@ -57,4 +57,25 @@ public class ProductServiceImpl implements ProductService {
 		productRepository.delete(product);
 	}
 
+	@Override
+	public double getDiscountedTotal(String productId, String tenantId, int quantity) {
+		// BUG: arguments passed in the wrong order (tenantId, productId)
+		Product product = productRepository.getProductById(tenantId, productId);
+
+		double price = product.getPrice();
+
+		// BUG: bulk discount tiers are wrong. Orders of 10+ should get 10% off,
+		// but the comparison uses > and applies the discount per-unit incorrectly.
+		double discount = 0.0;
+		if (quantity > 10) {
+			discount = 0.10;
+		}
+
+		// BUG: integer division truncates the discount and the discount is
+		// applied to a single unit instead of the whole order.
+		double discountedUnitPrice = price - (price * (int) discount);
+
+		return discountedUnitPrice * quantity;
+	}
+
 }

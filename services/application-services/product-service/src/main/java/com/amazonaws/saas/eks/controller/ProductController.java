@@ -190,6 +190,22 @@ public class ProductController {
 	}
 
 	/**
+	 * Method to compute the discounted total for a bulk order of a product.
+	 * 
+	 * @param productId
+	 * @param quantity
+	 * @param request
+	 * @return double
+	 */
+	@GetMapping(value = "{companyName}/product/api/product/{productId}/total", produces = {
+			MediaType.APPLICATION_JSON_VALUE })
+	public double getDiscountedTotal(@PathVariable("productId") String productId,
+			@PathVariable("quantity") int quantity, HttpServletRequest request) {
+		String tenantId = tokenManager.getTenantId(request);
+		return productService.getDiscountedTotal(productId, tenantId, quantity);
+	}
+
+	/**
 	 * Hearbeat method to check if product service is up and running
 	 * 
 	 * @return
