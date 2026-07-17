@@ -20,11 +20,12 @@ import { CollapseDirective } from 'ngx-bootstrap/collapse';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-landing',
-  templateUrl: './landing.component.html',
-  styleUrls: [
-    './landing.component.scss'
-  ]
+    selector: 'app-landing',
+    templateUrl: './landing.component.html',
+    styleUrls: [
+        './landing.component.scss'
+    ],
+    standalone: false
 })
 export class LandingComponent implements OnInit, AfterViewChecked {
   isAuthenticated$: Observable<boolean>;
