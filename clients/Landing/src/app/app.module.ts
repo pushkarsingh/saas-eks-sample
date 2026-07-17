@@ -28,28 +28,21 @@ import { AlertModule } from 'ngx-bootstrap/alert';
 import { CarouselModule } from 'ngx-bootstrap/carousel';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    LandingComponent,
-    RegisterComponent
-  ],
-  imports: [
-    AlertModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    BrowserModule,
-    CarouselModule.forRoot(),
-    CollapseModule.forRoot(),
-    FormsModule,
-    HttpClientModule,
-    ReactiveFormsModule,
-  ],
-  providers: [],
-  bootstrap: [AppComponent]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        LandingComponent,
+        RegisterComponent
+    ],
+    bootstrap: [AppComponent], imports: [AlertModule,
+        AppRoutingModule,
+        BrowserAnimationsModule,
+        BrowserModule,
+        CarouselModule.forRoot(),
+        CollapseModule.forRoot(),
+        FormsModule,
+        ReactiveFormsModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
