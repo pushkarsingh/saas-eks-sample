@@ -16,7 +16,6 @@
  */
 
 import { Component, OnInit } from '@angular/core';
-import { UserService } from 'angular-auth-oidc-client/lib/userData/user-service';
 import { Observable, of } from 'rxjs';
 import { User } from '../models/user';
 import { UsersService } from '../users.service';

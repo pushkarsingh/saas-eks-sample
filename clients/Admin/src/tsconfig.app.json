@@ -2,19 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "outDir": "../out-tsc/app",
-    "baseUrl": "./",
-    "module": "es2020",
-    "target": "es2015",
-    "types": [],
-    "paths": {
-      "@angular/*": [
-        "../node_modules/@angular/*"
-      ]
-    }
-  },
-  "angularCompilerOptions": {
-    "enableIvy": true,
-    "importHelpers": true
+    "types": []
   },
   "files": [
     "main.ts",

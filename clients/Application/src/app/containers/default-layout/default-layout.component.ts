@@ -18,7 +18,7 @@ import {Component, OnInit} from '@angular/core';
 import { Router } from '@angular/router';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { Observable } from 'rxjs';
-import { filter, map } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 import { AuthConfigurationService } from '../../views/auth/auth-configuration.service';
 import { navItems } from '../../_nav';
 
@@ -27,9 +27,8 @@ import { navItems } from '../../_nav';
   templateUrl: './default-layout.component.html'
 })
 export class DefaultLayoutComponent implements OnInit {
-  public sidebarMinimized = false;
   public navItems = navItems;
-  isAuthenticated$: Observable<Boolean>;
+  isAuthenticated$: Observable<boolean>;
   username$: Observable<string>;
   constructor(public oidcSecurityService: OidcSecurityService,
               private authService: AuthConfigurationService,
@@ -38,9 +37,11 @@ export class DefaultLayoutComponent implements OnInit {
 
 
   ngOnInit() {
-    this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$;
+    this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$.pipe(
+      map((result) => result.isAuthenticated)
+    );
     this.username$ = this.oidcSecurityService.userData$.pipe(
-      map(ud => ud['email'])
+      map((result) => result.userData?.email)
     );
   }
 
@@ -51,9 +52,5 @@ export class DefaultLayoutComponent implements OnInit {
   logout() {
     this.oidcSecurityService.logoffAndRevokeTokens().subscribe(() => {});
     this.authService.LogOutOfCognito().subscribe(() => {});
-  }
-
-  toggleMinimize(e) {
-    this.sidebarMinimized = e;
   }
 }

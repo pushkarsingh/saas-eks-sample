@@ -21,7 +21,7 @@
           <div class="card-body">
             <pre>
               <code contenteditable spellcheck="false">
-                {{accessToken}}
+                {{accessToken$ | async}}
               </code>
             </pre>
           </div>
@@ -32,7 +32,7 @@
           <figcaption>ID Token</figcaption>
           <pre>
             <code contenteditable spellcheck="false">
-              {{idToken}}
+              {{idToken$ | async}}
             </code>
           </pre>
         </figure>
@@ -57,4 +57,4 @@
 </ng-template>
 
 <div>Configuration loaded:</div>
-<pre>{{ configuration | json }}</pre>
+<pre>{{ configuration$ | async | json }}</pre>

@@ -11,9 +11,8 @@ import { navItems } from '../../_nav';
   templateUrl: './default-layout.component.html',
 })
 export class DefaultLayoutComponent implements OnInit {
-  public sidebarMinimized = false;
   public navItems = navItems;
-  isAuthenticated$: Observable<Boolean>;
+  isAuthenticated$: Observable<boolean>;
   username$: Observable<string>;
 
   constructor(
@@ -22,14 +21,12 @@ export class DefaultLayoutComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$;
-    this.username$ = this.oidcSecurityService.userData$.pipe(
-      map((ud) => ud?.email)
+    this.isAuthenticated$ = this.oidcSecurityService.isAuthenticated$.pipe(
+      map((result) => result.isAuthenticated)
     );
-  }
-
-  toggleMinimize(e) {
-    this.sidebarMinimized = e;
+    this.username$ = this.oidcSecurityService.userData$.pipe(
+      map((result) => result.userData?.email)
+    );
   }
 
   login() {

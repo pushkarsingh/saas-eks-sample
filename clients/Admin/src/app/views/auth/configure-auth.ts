@@ -1,19 +1,15 @@
-import { LogLevel, OidcConfigService } from 'angular-auth-oidc-client';
+import { LogLevel, OpenIdConfiguration } from 'angular-auth-oidc-client';
 import { environment } from '../../../environments/environment';
 
-
-export function configureAuth(oidcConfigService: OidcConfigService) {
-  const issuer = environment.issuer;
-  const clientId = environment.clientId;
-  return () =>
-      oidcConfigService.withConfig({
-          stsServer: issuer,
-          redirectUrl: window.location.origin,
-          postLogoutRedirectUri: `${window.location.origin}/signout`,
-          clientId: clientId,
-          scope: 'openid profile email phone',
-          responseType: 'code',
-          useRefreshToken: true,
-          logLevel: LogLevel.Debug,
-      });
+export function getAuthConfig(): OpenIdConfiguration {
+  return {
+    authority: environment.issuer,
+    redirectUrl: window.location.origin,
+    postLogoutRedirectUri: `${window.location.origin}/signout`,
+    clientId: environment.clientId,
+    scope: 'openid profile email phone',
+    responseType: 'code',
+    useRefreshToken: true,
+    logLevel: LogLevel.Debug,
+  };
 }

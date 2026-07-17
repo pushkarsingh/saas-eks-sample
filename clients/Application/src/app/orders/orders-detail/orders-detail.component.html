@@ -44,27 +44,27 @@
                 {{ op.productId }}
                 <br />
               </td>
-              <td class="text-right">
+              <td class="text-end">
                 <span class="mono">{{ op.price | currency }}</span>
                 <br />
                 <small class="text-muted">Before Tax</small>
               </td>
-              <td class="text-right">
+              <td class="text-end">
                 <span class="mono">{{ sum(op) | currency }}</span>
                 <br />
                 <small class="text-muted">{{ op.quantity }} Units</small>
               </td>
-              <td class="text-right">
+              <td class="text-end">
                 <span class="mono">$0.00</span>
                 <br />
                 <small class="text-muted">None</small>
               </td>
-              <td class="text-right nowrap">
+              <td class="text-end nowrap">
                 <span class="mono">{{ tax(op) | currency }}</span>
                 <br />
                 <small class="text-muted">Sales Tax 8.9%</small>
               </td>
-              <td class="text-right">
+              <td class="text-end">
                 <strong class="mono">{{ total(op) | currency }}</strong>
                 <br />
               </td>

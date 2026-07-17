@@ -15,18 +15,13 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { BrowserModule } from '@angular/platform-browser';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { filter } from 'rxjs/operators';
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-import { AuthModule, EventTypes, LogLevel, OidcConfigService, PublicEventsService } from 'angular-auth-oidc-client';
-
-const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
-  suppressScrollX: true
-};
+import { NgScrollbarModule } from 'ngx-scrollbar';
+import { provideAuth, EventTypes, PublicEventsService } from 'angular-auth-oidc-client';
 
 import { AppComponent } from './app.component';
 
@@ -41,11 +36,11 @@ const APP_CONTAINERS = [
 ];
 
 import {
-  AppAsideModule,
-  AppBreadcrumbModule,
-  AppHeaderModule,
-  AppFooterModule,
-  AppSidebarModule,
+  FooterModule,
+  GridModule,
+  HeaderModule,
+  NavModule,
+  SidebarModule,
 } from '@coreui/angular';
 
 // Import routing module
@@ -54,27 +49,25 @@ import { AppRoutingModule } from './app.routing';
 // Import 3rd party components
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
-import { ChartsModule } from 'ng2-charts';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { HttpClientModule } from '@angular/common/http';
-import { configureAuth } from './views/auth/configure-auth';
+import { getAuthConfig } from './views/auth/configure-auth';
 import { UnauthorizedComponent } from './views/error/unauthorized.component';
 import { httpInterceptorProviders } from './interceptors';
 
 @NgModule({
   imports: [
-    AppAsideModule,
-    AppBreadcrumbModule.forRoot(),
-    AppFooterModule,
-    AppHeaderModule,
     AppRoutingModule,
-    AppSidebarModule,
-    AuthModule.forRoot(),
     BrowserAnimationsModule,
     BrowserModule,
     BsDropdownModule.forRoot(),
-    ChartsModule,
+    FooterModule,
+    GridModule,
+    HeaderModule,
     HttpClientModule,
-    PerfectScrollbarModule,
+    NavModule,
+    NgScrollbarModule,
+    SidebarModule,
     TabsModule.forRoot(),
   ],
   declarations: [
@@ -85,18 +78,12 @@ import { httpInterceptorProviders } from './interceptors';
     UnauthorizedComponent,
   ],
   providers: [
-    OidcConfigService,
-    {
-        provide: APP_INITIALIZER,
-        useFactory: configureAuth,
-        deps: [OidcConfigService],
-        multi: true,
-    },
+    provideAuth({ config: getAuthConfig() }),
+    provideCharts(withDefaultRegisterables()),
     {
       provide: LocationStrategy,
       useClass: HashLocationStrategy,
     },
-    HttpClientModule,
     httpInterceptorProviders,
   ],
   bootstrap: [ AppComponent ]

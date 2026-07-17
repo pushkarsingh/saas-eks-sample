@@ -15,19 +15,15 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule, APP_INITIALIZER } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
+import { HttpClientModule } from '@angular/common/http';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
-import { OidcConfigService, AuthModule } from 'angular-auth-oidc-client';
-import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
-import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { provideAuth, StsConfigHttpLoader, StsConfigLoader } from 'angular-auth-oidc-client';
+import { NgScrollbarModule } from 'ngx-scrollbar';
 // RECOMMENDED
 import { CarouselModule } from 'ngx-bootstrap/carousel';
-
-const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
-  suppressScrollX: true
-};
 
 import { AppComponent } from './app.component';
 
@@ -43,11 +39,11 @@ const APP_CONTAINERS = [
 ];
 
 import {
-  AppAsideModule,
-  AppBreadcrumbModule,
-  AppHeaderModule,
-  AppFooterModule,
-  AppSidebarModule,
+  FooterModule,
+  GridModule,
+  HeaderModule,
+  NavModule,
+  SidebarModule,
 } from '@coreui/angular';
 
 // Import routing module
@@ -57,34 +53,35 @@ import { AppRoutingModule } from './app.routing';
 import { AlertModule } from 'ngx-bootstrap/alert';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { TabsModule } from 'ngx-bootstrap/tabs';
-import { ChartsModule } from 'ng2-charts';
-import { HttpClient } from '@angular/common/http';
-import { configureAuth } from './views/auth/auth-config';
+import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 import { UnauthorizedComponent } from './views/error/unauthorized.component';
 import { httpInterceptorProviders } from './interceptors';
 import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthConfigurationService } from './views/auth/auth-configuration.service';
 
+export function authLoaderFactory(authConfigService: AuthConfigurationService): StsConfigHttpLoader {
+  return new StsConfigHttpLoader(authConfigService.getStsConfig());
+}
+
 @NgModule({
   imports: [
-    AlertModule,
-    AppAsideModule,
-    AppBreadcrumbModule.forRoot(),
-    AppFooterModule,
-    AppHeaderModule,
+    AlertModule.forRoot(),
     AppRoutingModule,
-    AppSidebarModule,
-    AuthModule.forRoot(),
     BrowserAnimationsModule,
     BrowserModule,
     BsDropdownModule.forRoot(),
     CarouselModule.forRoot(),
-    ChartsModule,
     CollapseModule.forRoot(),
+    FooterModule,
     FormsModule,
-    PerfectScrollbarModule,
+    GridModule,
+    HeaderModule,
+    HttpClientModule,
+    NavModule,
+    NgScrollbarModule,
     ReactiveFormsModule,
+    SidebarModule,
     TabsModule.forRoot(),
   ],
   declarations: [
@@ -96,17 +93,17 @@ import { AuthConfigurationService } from './views/auth/auth-configuration.servic
     UnauthorizedComponent,
   ],
   providers: [
-    HttpClient,
+    provideAuth({
+      loader: {
+        provide: StsConfigLoader,
+        useFactory: authLoaderFactory,
+        deps: [AuthConfigurationService],
+      },
+    }),
+    provideCharts(withDefaultRegisterables()),
     {
       provide: LocationStrategy,
       useClass: HashLocationStrategy,
-    },
-    OidcConfigService,
-    {
-        provide: APP_INITIALIZER,
-        useFactory: configureAuth,
-        deps: [AuthConfigurationService],
-        multi: true,
     },
     httpInterceptorProviders,
   ],
