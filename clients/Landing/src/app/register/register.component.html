@@ -1,9 +1,13 @@
-<alert type="danger" *ngIf="error" [dismissible]="true">
-  <strong>Oh snap!</strong> There was an error provisioning your tenant.
-</alert>
-<alert type="success" *ngIf="success" [dismissible]="true">
-  <strong>Success!</strong> Sucessfully provisioned your tenant.
-</alert>
+@if (error) {
+  <alert type="danger" [dismissible]="true">
+    <strong>Oh snap!</strong> There was an error provisioning your tenant.
+  </alert>
+}
+@if (success) {
+  <alert type="success" [dismissible]="true">
+    <strong>Success!</strong> Sucessfully provisioned your tenant.
+  </alert>
+}
 <div class="app-body">
   <main class="main d-flex align-items-center">
     <div class="container">
@@ -14,13 +18,11 @@
               <form [formGroup]="form">
                 <h1>Register</h1>
                 <p class="text-muted">Create your account</p>
-                <div class="form-group">
+                <div class="mb-3">
                   <div class="input-group">
-                    <div class="input-group-prepend">
-                      <span class="input-group-text"
-                        ><i class="fa fa-user"></i
-                      ></span>
-                    </div>
+                    <span class="input-group-text"
+                      ><i class="fa fa-user"></i
+                    ></span>
                     <input
                       type="text"
                       id="fullname"
@@ -30,24 +32,25 @@
                       placeholder="Full Name"
                       [ngClass]="displayFieldCss('name')"
                       required
-                    />
+                      />
                   </div>
-                  <div
-                    *ngIf="isFieldInvalid('name')"
-                    class="alert alert-danger"
-                  >
-                    <div *ngIf="hasRequiredError('name')">
-                      Name is required.
+                  @if (isFieldInvalid('name')) {
+                    <div
+                      class="alert alert-danger"
+                      >
+                      @if (hasRequiredError('name')) {
+                        <div>
+                          Name is required.
+                        </div>
+                      }
                     </div>
-                  </div>
+                  }
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div class="input-group">
-                    <div class="input-group-prepend">
-                      <span class="input-group-text"
-                        ><i class="fa fa-envelope"></i
-                      ></span>
-                    </div>
+                    <span class="input-group-text"
+                      ><i class="fa fa-envelope"></i
+                    ></span>
                     <input
                       type="email"
                       id="email"
@@ -57,27 +60,30 @@
                       placeholder="Email"
                       [ngClass]="displayFieldCss('email')"
                       required
-                    />
+                      />
                   </div>
-                  <div
-                    *ngIf="isFieldInvalid('email')"
-                    class="alert alert-danger"
-                  >
-                    <div *ngIf="hasRequiredError('email')">
-                      Email is required.
+                  @if (isFieldInvalid('email')) {
+                    <div
+                      class="alert alert-danger"
+                      >
+                      @if (hasRequiredError('email')) {
+                        <div>
+                          Email is required.
+                        </div>
+                      }
+                      @if (hasError('email', 'email')) {
+                        <div>
+                          Email is invalid.
+                        </div>
+                      }
                     </div>
-                    <div *ngIf="hasError('email', 'email')">
-                      Email is invalid.
-                    </div>
-                  </div>
+                  }
                 </div>
-                <div class="form-group">
+                <div class="mb-3">
                   <div class="input-group">
-                    <div class="input-group-prepend">
-                      <span class="input-group-text"
-                        ><i class="fa fa-building"></i
-                      ></span>
-                    </div>
+                    <span class="input-group-text"
+                      ><i class="fa fa-building"></i
+                    ></span>
                     <input
                       type="text"
                       id="company-name"
@@ -87,35 +93,36 @@
                       placeholder="Enter Company Name"
                       [ngClass]="displayFieldCss('companyName')"
                       required
-                    />
+                      />
                   </div>
                 </div>
-                <div class="form-group">
-                  <label for="plan" class="text-muted">Please select your service plan</label>
+                <div class="mb-3">
+                  <label for="plan" class="form-label text-muted">Please select your service plan</label>
                   <select
                     id="plan"
                     name="plan"
-                    class="form-control"
+                    class="form-select"
                     formControlName="plan"
                     placeholder="Select Plan"
                     [ngClass]="displayFieldCss('plan')"
                     required
-                  >
+                    >
                     <option>Select one...</option>
                     <option value="basic">Basic</option>
                     <option value="standard">Standard</option>
                     <option value="premium">Premium</option>
                     <option value="platinum">Platinum</option>
                   </select>
-                  <div
-                    class="animated fadeIn text-center mt-3"
-                    *ngIf="!!form.value['companyName']"
-                  >
-                    <span>Your application will be hosted at</span>
-                    <div class="text-muted">
-                      <a href="">{{ getTenantUrl() }}</a>
+                  @if (!!form.value['companyName']) {
+                    <div
+                      class="animated fadeIn text-center mt-3"
+                      >
+                      <span>Your application will be hosted at</span>
+                      <div class="text-muted">
+                        <a href="">{{ getTenantUrl() }}</a>
+                      </div>
                     </div>
-                  </div>
+                  }
                 </div>
               </form>
             </div>
@@ -123,19 +130,19 @@
               <div class="row">
                 <div class="col-6">
                   <button
-                    class="btn btn-block btn-primary"
+                    class="btn w-100 btn-primary"
                     (click)="onSubmit()"
                     type="button"
-                  >
+                    >
                     <span>Create</span>
                   </button>
                 </div>
                 <div class="col-6">
                   <button
-                    class="btn btn-block btn-danger"
+                    class="btn w-100 btn-danger"
                     routerLink="/landing"
                     type="button"
-                  >
+                    >
                     <span>Cancel</span>
                   </button>
                 </div>

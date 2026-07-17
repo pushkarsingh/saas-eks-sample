@@ -14,6 +14,7 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
+@use 'sass:color';
  // $color-red: #cc615f;
 $color-grey: #4b4b4b;
 $color-grey--light: #d3d3d3;
@@ -75,14 +76,14 @@ img{
   }
 
   &:hover{
-    background: lighten($btn-amzn,5%);
+    background: color.adjust($btn-amzn, $lightness: 5%);
     color: #fff;
   }
   &:focus,
   &:active,
   &:focus:active{
-    background: darken($btn-amzn,5%);
-    border-color: darken($btn-amzn,5%);
+    background: color.adjust($btn-amzn, $lightness: -5%);
+    border-color: color.adjust($btn-amzn, $lightness: -5%);
     box-shadow: 0 2px 5px 0 rgba(black,.5) inset;
   }
 }
@@ -140,7 +141,7 @@ section{
     color: #fff;
   }
   &.section--primary--alt{
-    background: desaturate(lighten($color-primary,15%),10%);
+    background: color.adjust(color.adjust($color-primary, $lightness: 15%), $saturation: -10%);
     color: #fff;
   }
   &.section--primary--light{

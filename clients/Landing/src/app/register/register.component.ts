@@ -15,23 +15,27 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { HttpClient } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { UntypedFormGroup, UntypedFormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { environment } from 'src/environments/environment';
+import { AlertComponent } from 'ngx-bootstrap/alert';
+import { NgClass } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 
 @Component({
-  selector: 'app-register',
-  templateUrl: './register.component.html'
+    selector: 'app-register',
+    templateUrl: './register.component.html',
+    imports: [AlertComponent, FormsModule, ReactiveFormsModule, NgClass, RouterLink]
 })
 export class RegisterComponent implements OnInit {
-  form: FormGroup;
+  private fb = inject(UntypedFormBuilder);
+  private http = inject(HttpClient);
+
+  form: UntypedFormGroup;
   submitting = false;
   error = false;
   success = false;
-
-  constructor(private fb: FormBuilder,
-              private http: HttpClient) { }
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -53,19 +57,19 @@ export class RegisterComponent implements OnInit {
 
     this.submitting = true;
     this.http.post(API_URL, user)
-    .subscribe(
-      val => {
+    .subscribe({
+      next: () => {
         this.submitting = false;
         this.success = true;
         this.error = false;
       },
-      err => {
+      error: (err) => {
         this.submitting = false;
         this.success = false;
         this.error = true;
         console.log(err);
       }
-    );
+    });
   }
 
   isFieldInvalid(field: string) {
@@ -83,7 +87,7 @@ export class RegisterComponent implements OnInit {
     return this.hasError(field, 'required');
   }
 
-  hasError(field: string, error: any) {
+  hasError(field: string, error: string) {
     const formField = this.form.get(field);
     return !!formField.errors[error];
   }
