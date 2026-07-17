@@ -20,10 +20,10 @@ import { Tenant } from './models/tenant';
 import { TenantService } from './tenant.service';
 
 @Component({
-  selector: 'app-tenant-list',
-  templateUrl: './tenant-list.component.html',
-  styles: [
-  ]
+    selector: 'app-tenant-list',
+    templateUrl: './tenant-list.component.html',
+    styles: [],
+    standalone: false
 })
 export class TenantListComponent implements OnInit {
 

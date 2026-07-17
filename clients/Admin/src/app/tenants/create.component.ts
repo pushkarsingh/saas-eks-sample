@@ -21,10 +21,10 @@ import { environment } from '../../environments/environment';
 
 
 @Component({
-  selector: 'app-create',
-  templateUrl: './create.component.html',
-  styles: [
-  ]
+    selector: 'app-create',
+    templateUrl: './create.component.html',
+    styles: [],
+    standalone: false
 })
 export class CreateComponent implements OnInit {
   form: UntypedFormGroup;

@@ -17,10 +17,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-tenant-detail',
-  templateUrl: './tenant-detail.component.html',
-  styles: [
-  ]
+    selector: 'app-tenant-detail',
+    templateUrl: './tenant-detail.component.html',
+    styles: [],
+    standalone: false
 })
 export class TenantDetailComponent implements OnInit {
 
