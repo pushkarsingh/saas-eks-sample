@@ -16,7 +16,7 @@
  */
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 
 import { TenantRoutingModule } from './tenant-routing.module';
 import { TenantListComponent } from './tenant-list.component';
@@ -31,6 +31,6 @@ import { AlertModule } from 'ngx-bootstrap/alert';
         ReactiveFormsModule,
         TenantRoutingModule,
         AlertModule.forRoot()], providers: [
-        provideHttpClient(withInterceptorsFromDi())
+        provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })
 export class TenantModule { }

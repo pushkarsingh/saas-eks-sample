@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { BrowserModule } from '@angular/platform-browser';
-import { APP_INITIALIZER, NgModule } from '@angular/core';
+import { APP_INITIALIZER, NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -52,10 +52,12 @@ import {
 import { AppRoutingModule } from './app.routing';
 
 // Import 3rd party components
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { TabsModule } from 'ngx-bootstrap/tabs';
+// NOTE (Chunk 4): ngx-bootstrap BsDropdownModule/TabsModule removed because
+// ngx-bootstrap@6.2.0 imports `ComponentFactoryResolver`, removed from
+// @angular/core in v22. Dropdown directives in default-layout are inert until
+// ngx-bootstrap is migrated. See CHUNK4-LIBRARY-MIGRATION.md.
 import { ChartsModule } from 'ng2-charts';
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { configureAuth } from './views/auth/configure-auth';
 import { UnauthorizedComponent } from './views/error/unauthorized.component';
 import { httpInterceptorProviders } from './interceptors';
@@ -76,10 +78,8 @@ import { httpInterceptorProviders } from './interceptors';
         AuthModule.forRoot(),
         BrowserAnimationsModule,
         BrowserModule,
-        BsDropdownModule.forRoot(),
         ChartsModule,
-        PerfectScrollbarModule,
-        TabsModule.forRoot()], providers: [
+        PerfectScrollbarModule], schemas: [NO_ERRORS_SCHEMA], providers: [
         OidcConfigService,
         {
             provide: APP_INITIALIZER,
@@ -92,7 +92,7 @@ import { httpInterceptorProviders } from './interceptors';
             useClass: HashLocationStrategy,
         },
         httpInterceptorProviders,
-        provideHttpClient(withInterceptorsFromDi()),
+        provideHttpClient(withXhr(), withInterceptorsFromDi()),
     ] })
 export class AppModule {
   constructor(private readonly eventService: PublicEventsService) {

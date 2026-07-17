@@ -17,7 +17,8 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ChartsModule } from 'ng2-charts';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+// NOTE (Chunk 4): unused BsDropdownModule removed; it pulls ngx-bootstrap's
+// component-loader which imports `ComponentFactoryResolver` (removed in v22).
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 
 import { DashboardComponent } from './dashboard.component';
@@ -30,7 +31,6 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     DashboardRoutingModule,
     ChartsModule,
-    BsDropdownModule,
     ButtonsModule.forRoot()
   ],
   declarations: [ DashboardComponent ]
