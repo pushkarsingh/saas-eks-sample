@@ -14,14 +14,16 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { OidcClientNotification, OidcSecurityService, PublicConfiguration } from 'angular-auth-oidc-client';
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-login-info',
-  templateUrl: './login-info.component.html',
-  styleUrls: ['login-info.component.scss']
+    selector: 'app-login-info',
+    templateUrl: './login-info.component.html',
+    styleUrls: ['login-info.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class LoginInfoComponent implements OnInit {
   configuration: PublicConfiguration;

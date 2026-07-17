@@ -14,8 +14,8 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Product } from '../../products/models/product.interface';
 import { ProductService } from '../../products/product.service';
@@ -28,18 +28,20 @@ interface LineItem {
 }
 
 @Component({
-  selector: 'app-orders-create',
-  templateUrl: './orders-create.component.html',
-  styles: [
-    '.dottedUnderline { border-bottom: 1px dotted; }',
-  ]
+    selector: 'app-orders-create',
+    templateUrl: './orders-create.component.html',
+    styles: [
+        '.dottedUnderline { border-bottom: 1px dotted; }',
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class OrdersCreateComponent implements OnInit {
-  orderForm: FormGroup;
+  orderForm: UntypedFormGroup;
   orderProducts: LineItem[] = [];
   error: string;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private router: Router,
               private productSvc: ProductService,
               private orderSvc: OrdersService) { }

@@ -15,22 +15,23 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { UsersService } from '../users.service';
 
 @Component({
-  selector: 'app-user-create',
-  templateUrl: './user-create.component.html',
-  styles: [
-  ]
+    selector: 'app-user-create',
+    templateUrl: './user-create.component.html',
+    styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class UserCreateComponent implements OnInit {
-  userForm: FormGroup;
+  userForm: UntypedFormGroup;
   error: boolean = false;
   success: boolean = false;
 
-  constructor(private fb: FormBuilder, private userSvc: UsersService) {
+  constructor(private fb: UntypedFormBuilder, private userSvc: UsersService) {
 
     this.userForm = this.fb.group({
       email: [null, [Validators.email, Validators.required]],

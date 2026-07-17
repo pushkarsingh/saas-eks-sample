@@ -14,16 +14,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let order of orders | async">
-              <td><a popover="ID: {{order.id}}"
-                     [outsideClick]="true"
-                     triggers="mouseenter"
-                     class="link"
-                     routerLink="/orders/detail/{{order.id}}"
-                  >{{order.name}}</a></td>
-              <td>{{order.orderProduct?.length || 0}}</td>
-              <td>{{sum(order) | currency}}</td>
-            </tr>
+            @for (order of orders | async; track order) {
+              <tr>
+                <td><a popover="ID: {{order.id}}"
+                  [outsideClick]="true"
+                  triggers="mouseenter"
+                  class="link"
+                  routerLink="/orders/detail/{{order.id}}"
+                >{{order.name}}</a></td>
+                <td>{{order.orderProduct?.length || 0}}</td>
+                <td>{{sum(order) | currency}}</td>
+              </tr>
+            }
           </tbody>
         </table>
         <div class="row">

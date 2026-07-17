@@ -1,9 +1,13 @@
-<alert type="danger" *ngIf="error" [dismissible]="true">
-  <strong>Oh snap!</strong> There was an error create.
-</alert>
-<alert type="success" *ngIf="success" [dismissible]="true">
-  <strong>Success!</strong> Sucessfully created new user.
-</alert>
+@if (error) {
+  <alert type="danger" [dismissible]="true">
+    <strong>Oh snap!</strong> There was an error create.
+  </alert>
+}
+@if (success) {
+  <alert type="success" [dismissible]="true">
+    <strong>Success!</strong> Sucessfully created new user.
+  </alert>
+}
 <div class="app-body">
   <div class="container d-flex">
     <div class="row mt-3">
@@ -32,16 +36,22 @@
                     placeholder="Email"
                     [ngClass]="displayFieldCss('email')"
                     required
-                  />
+                    />
                 </div>
-                <div *ngIf="isFieldInvalid('email')" class="alert alert-danger">
-                  <div *ngIf="hasRequiredError('email')">
-                    Email is required.
+                @if (isFieldInvalid('email')) {
+                  <div class="alert alert-danger">
+                    @if (hasRequiredError('email')) {
+                      <div>
+                        Email is required.
+                      </div>
+                    }
+                    @if (hasError('email', 'email')) {
+                      <div>
+                        Email is invalid.
+                      </div>
+                    }
                   </div>
-                  <div *ngIf="hasError('email', 'email')">
-                    Email is invalid.
-                  </div>
-                </div>
+                }
               </div>
             </form>
           </div>
@@ -53,7 +63,7 @@
                   [disabled]="!!userForm.errors"
                   (click)="onSubmit()"
                   type="button"
-                >
+                  >
                   <span>Create</span>
                 </button>
               </div>
@@ -62,7 +72,7 @@
                   class="btn btn-block btn-danger"
                   routerLink="/users"
                   type="button"
-                >
+                  >
                   <span>Cancel</span>
                 </button>
               </div>

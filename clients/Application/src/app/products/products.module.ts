@@ -14,7 +14,7 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { NgModule } from '@angular/core';
+import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -24,16 +24,18 @@ import { ProductCreateComponent } from './product-create/product-create.componen
 import { ProductEditComponent } from './product-edit/product-edit.component';
 
 // 3P components
-import { PopoverModule } from 'ngx-bootstrap/popover';
+// NOTE (Chunk 4): ngx-bootstrap PopoverModule removed; its component-loader
+// imports `ComponentFactoryResolver`, removed from @angular/core in v22.
+// Popover directives are inert until ngx-bootstrap is migrated.
 
 @NgModule({
   declarations: [ProductListComponent, ProductCreateComponent, ProductEditComponent],
   imports: [
     CommonModule,
     FormsModule,
-    PopoverModule.forRoot(),
     ProductsRoutingModule,
     ReactiveFormsModule,
-  ]
+  ],
+  schemas: [NO_ERRORS_SCHEMA]
 })
 export class ProductsModule { }

@@ -17,14 +17,16 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let user of users | async">
-              <td>{{user.email}}</td>
-              <td>{{user.created | date}}</td>
-              <td>{{user.modified | date}}</td>
-              <td>{{user.verified}}</td>
-              <td>{{user.status}}</td>
-              <td>{{user.enabled}}</td>
-            </tr>
+            @for (user of users | async; track user) {
+              <tr>
+                <td>{{user.email}}</td>
+                <td>{{user.created | date}}</td>
+                <td>{{user.modified | date}}</td>
+                <td>{{user.verified}}</td>
+                <td>{{user.status}}</td>
+                <td>{{user.enabled}}</td>
+              </tr>
+            }
           </tbody>
         </table>
         <div class="row">

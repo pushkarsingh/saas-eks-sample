@@ -14,18 +14,20 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Product } from '../models/product.interface';
 import { ProductService } from '../product.service';
 
 @Component({
-  selector: 'app-product-list',
-  templateUrl: './product-list.component.html',
-  styles: [
-    'td > a { cursor: pointer; } '
-  ]
+    selector: 'app-product-list',
+    templateUrl: './product-list.component.html',
+    styles: [
+        'td > a { cursor: pointer; } '
+    ],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class ProductListComponent implements OnInit {
   products: Observable<Product[]>;

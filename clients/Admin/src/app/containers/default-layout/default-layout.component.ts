@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { Observable } from 'rxjs';
@@ -7,8 +7,10 @@ import { environment } from '../../../environments/environment';
 import { navItems } from '../../_nav';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './default-layout.component.html',
+    selector: 'app-dashboard',
+    templateUrl: './default-layout.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class DefaultLayoutComponent implements OnInit {
   public sidebarMinimized = false;

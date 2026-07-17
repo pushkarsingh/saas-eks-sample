@@ -7,8 +7,8 @@
         </button>
         <a routerLink="./create"
           ><button class="btn btn-primary" type="button">
-            Provision Tenant
-          </button></a
+          Provision Tenant
+        </button></a
         >
       </div>
     </div>
@@ -30,14 +30,16 @@
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let tenant of tenants | async">
-                <td>{{ tenant.tenantId }}</td>
-                <td><a [href]="tenant.authRedirectUri">{{tenant.authRedirectUri }}</a></td>
-                <td>{{tenant.plan }}</td>
-                <td>
-                  <span class="badge badge-success">Active</span>
-                </td>
-              </tr>
+              @for (tenant of tenants | async; track tenant) {
+                <tr>
+                  <td>{{ tenant.tenantId }}</td>
+                  <td><a [href]="tenant.authRedirectUri">{{tenant.authRedirectUri }}</a></td>
+                  <td>{{tenant.plan }}</td>
+                  <td>
+                    <span class="badge badge-success">Active</span>
+                  </td>
+                </tr>
+              }
             </tbody>
           </table>
         </div>

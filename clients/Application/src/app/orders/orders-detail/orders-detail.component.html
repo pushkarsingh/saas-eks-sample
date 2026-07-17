@@ -39,60 +39,64 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let op of orderProducts$ | async">
-              <td class="nowrap">
-                {{ op.productId }}
-                <br />
-              </td>
-              <td class="text-right">
-                <span class="mono">{{ op.price | currency }}</span>
-                <br />
-                <small class="text-muted">Before Tax</small>
-              </td>
-              <td class="text-right">
-                <span class="mono">{{ sum(op) | currency }}</span>
-                <br />
-                <small class="text-muted">{{ op.quantity }} Units</small>
-              </td>
-              <td class="text-right">
-                <span class="mono">$0.00</span>
-                <br />
-                <small class="text-muted">None</small>
-              </td>
-              <td class="text-right nowrap">
-                <span class="mono">{{ tax(op) | currency }}</span>
-                <br />
-                <small class="text-muted">Sales Tax 8.9%</small>
-              </td>
-              <td class="text-right">
-                <strong class="mono">{{ total(op) | currency }}</strong>
-                <br />
-              </td>
-            </tr>
+            @for (op of orderProducts$ | async; track op) {
+              <tr>
+                <td class="nowrap">
+                  {{ op.productId }}
+                  <br />
+                </td>
+                <td class="text-right">
+                  <span class="mono">{{ op.price | currency }}</span>
+                  <br />
+                  <small class="text-muted">Before Tax</small>
+                </td>
+                <td class="text-right">
+                  <span class="mono">{{ sum(op) | currency }}</span>
+                  <br />
+                  <small class="text-muted">{{ op.quantity }} Units</small>
+                </td>
+                <td class="text-right">
+                  <span class="mono">$0.00</span>
+                  <br />
+                  <small class="text-muted">None</small>
+                </td>
+                <td class="text-right nowrap">
+                  <span class="mono">{{ tax(op) | currency }}</span>
+                  <br />
+                  <small class="text-muted">Sales Tax 8.9%</small>
+                </td>
+                <td class="text-right">
+                  <strong class="mono">{{ total(op) | currency }}</strong>
+                  <br />
+                </td>
+              </tr>
+            }
           </tbody>
         </table>
       </div>
       <div>
-        <table *ngIf="order$ | async as order" class="table table-bordered table-condensed">
-          <thead>
-            <tr>
-              <td class="text-center col-xs-1">Sub Total</td>
-              <td class="text-center col-xs-1">Discount</td>
-              <td class="text-center col-xs-1">Total</td>
-              <td class="text-center col-xs-1">Tax</td>
-              <td class="text-center col-xs-1">Final</td>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th class="text-center rowtotal mono">{{subTotal(order) | currency}}</th>
-              <th class="text-center rowtotal mono">-$0.00</th>
-              <th class="text-center rowtotal mono">{{subTotal(order) | currency}}</th>
-              <th class="text-center rowtotal mono">{{calcTax(order) | currency}}</th>
-              <th class="text-center rowtotal mono">{{final(order) | currency}}</th>
-            </tr>
-          </tbody>
-        </table>
+        @if (order$ | async; as order) {
+          <table class="table table-bordered table-condensed">
+            <thead>
+              <tr>
+                <td class="text-center col-xs-1">Sub Total</td>
+                <td class="text-center col-xs-1">Discount</td>
+                <td class="text-center col-xs-1">Total</td>
+                <td class="text-center col-xs-1">Tax</td>
+                <td class="text-center col-xs-1">Final</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="text-center rowtotal mono">{{subTotal(order) | currency}}</th>
+                <th class="text-center rowtotal mono">-$0.00</th>
+                <th class="text-center rowtotal mono">{{subTotal(order) | currency}}</th>
+                <th class="text-center rowtotal mono">{{calcTax(order) | currency}}</th>
+                <th class="text-center rowtotal mono">{{final(order) | currency}}</th>
+              </tr>
+            </tbody>
+          </table>
+        }
       </div>
     </div>
     <div class="row">
