@@ -16,7 +16,7 @@
  */
 
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { UsersService } from '../users.service';
 
 @Component({
@@ -26,11 +26,11 @@ import { UsersService } from '../users.service';
   ]
 })
 export class UserCreateComponent implements OnInit {
-  userForm: FormGroup;
+  userForm: UntypedFormGroup;
   error: boolean = false;
   success: boolean = false;
 
-  constructor(private fb: FormBuilder, private userSvc: UsersService) {
+  constructor(private fb: UntypedFormBuilder, private userSvc: UsersService) {
 
     this.userForm = this.fb.group({
       email: [null, [Validators.email, Validators.required]],
