@@ -24,7 +24,7 @@ import {
 import { tap, filter } from 'rxjs/operators';
 
 @Component({
-  // tslint:disable-next-line
+  // eslint-disable-next-line @angular-eslint/component-selector
   selector: 'body',
   template: '<router-outlet></router-outlet>'
 })
