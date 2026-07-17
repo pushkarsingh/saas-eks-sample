@@ -3,6 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "importHelpers": true,
+    "skipLibCheck": true,
     "outDir": "./dist/out-tsc",
     "sourceMap": true,
     "declaration": false,
