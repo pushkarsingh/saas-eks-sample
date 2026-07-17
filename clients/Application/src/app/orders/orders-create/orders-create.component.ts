@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Product } from '../../products/models/product.interface';
 import { ProductService } from '../../products/product.service';
@@ -35,11 +35,11 @@ interface LineItem {
   ]
 })
 export class OrdersCreateComponent implements OnInit {
-  orderForm: FormGroup;
+  orderForm: UntypedFormGroup;
   orderProducts: LineItem[] = [];
   error: string;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private router: Router,
               private productSvc: ProductService,
               private orderSvc: OrdersService) { }
