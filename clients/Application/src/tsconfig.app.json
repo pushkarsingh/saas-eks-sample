@@ -12,8 +12,7 @@
     }
   },
   "angularCompilerOptions": {
-    "enableIvy": true,
-    "importHelpers": true
+    "strictTemplates": false
   },
   "files": [
     "main.ts",

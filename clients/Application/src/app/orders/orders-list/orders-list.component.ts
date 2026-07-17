@@ -14,7 +14,7 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Order } from '../models/order.interface';
 import { OrdersService } from '../orders.service';
@@ -23,6 +23,7 @@ import { OrdersService } from '../orders.service';
     selector: 'app-orders-list',
     templateUrl: './orders-list.component.html',
     styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class OrdersListComponent implements OnInit {

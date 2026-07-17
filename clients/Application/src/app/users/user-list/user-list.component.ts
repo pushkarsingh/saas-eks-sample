@@ -15,7 +15,7 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from 'angular-auth-oidc-client/lib/userData/user-service';
 import { Observable, of } from 'rxjs';
 import { User } from '../models/user';
@@ -25,6 +25,7 @@ import { UsersService } from '../users.service';
     selector: 'app-user-list',
     templateUrl: './user-list.component.html',
     styles: [],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class UserListComponent implements OnInit {

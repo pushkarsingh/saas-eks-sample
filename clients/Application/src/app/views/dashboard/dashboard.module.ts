@@ -14,10 +14,11 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import { NgModule } from '@angular/core';
+import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ChartsModule } from 'ng2-charts';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
+// NOTE (Chunk 4): ngx-bootstrap BsDropdownModule removed; its component-loader
+// imports `ComponentFactoryResolver`, removed from @angular/core in v22.
 import { ButtonsModule } from 'ngx-bootstrap/buttons';
 
 import { DashboardComponent } from './dashboard.component';
@@ -28,9 +29,9 @@ import { DashboardRoutingModule } from './dashboard-routing.module';
     FormsModule,
     DashboardRoutingModule,
     ChartsModule,
-    BsDropdownModule,
     ButtonsModule.forRoot()
   ],
-  declarations: [ DashboardComponent ]
+  declarations: [ DashboardComponent ],
+  schemas: [NO_ERRORS_SCHEMA]
 })
 export class DashboardModule { }

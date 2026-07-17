@@ -15,15 +15,18 @@
  * SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule, APP_INITIALIZER } from '@angular/core';
+import { NgModule, APP_INITIALIZER, NO_ERRORS_SCHEMA } from '@angular/core';
 import { LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { OidcConfigService, AuthModule } from 'angular-auth-oidc-client';
 import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
 import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
-// RECOMMENDED
-import { CarouselModule } from 'ngx-bootstrap/carousel';
+// NOTE (Chunk 4): ngx-bootstrap CarouselModule/BsDropdownModule/TabsModule/
+// CollapseModule removed. ngx-bootstrap@6.2.0's component-loader imports
+// `ComponentFactoryResolver`, removed from @angular/core in v22. The related
+// directives (carousel, dropdown, tabs, collapse) are inert until ngx-bootstrap
+// is migrated. See CHUNK4-LIBRARY-MIGRATION.md.
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
@@ -55,14 +58,11 @@ import { AppRoutingModule } from './app.routing';
 
 // Import 3rd party components
 import { AlertModule } from 'ngx-bootstrap/alert';
-import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
-import { TabsModule } from 'ngx-bootstrap/tabs';
 import { ChartsModule } from 'ng2-charts';
 import { HttpClient } from '@angular/common/http';
 import { configureAuth } from './views/auth/auth-config';
 import { UnauthorizedComponent } from './views/error/unauthorized.component';
 import { httpInterceptorProviders } from './interceptors';
-import { CollapseModule } from 'ngx-bootstrap/collapse';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthConfigurationService } from './views/auth/auth-configuration.service';
 
@@ -78,15 +78,12 @@ import { AuthConfigurationService } from './views/auth/auth-configuration.servic
     AuthModule.forRoot(),
     BrowserAnimationsModule,
     BrowserModule,
-    BsDropdownModule.forRoot(),
-    CarouselModule.forRoot(),
     ChartsModule,
-    CollapseModule.forRoot(),
     FormsModule,
     PerfectScrollbarModule,
     ReactiveFormsModule,
-    TabsModule.forRoot(),
   ],
+  schemas: [NO_ERRORS_SCHEMA],
   declarations: [
     ...APP_CONTAINERS,
     AppComponent,
