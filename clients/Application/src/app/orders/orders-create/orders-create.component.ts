@@ -28,11 +28,12 @@ interface LineItem {
 }
 
 @Component({
-  selector: 'app-orders-create',
-  templateUrl: './orders-create.component.html',
-  styles: [
-    '.dottedUnderline { border-bottom: 1px dotted; }',
-  ]
+    selector: 'app-orders-create',
+    templateUrl: './orders-create.component.html',
+    styles: [
+        '.dottedUnderline { border-bottom: 1px dotted; }',
+    ],
+    standalone: false
 })
 export class OrdersCreateComponent implements OnInit {
   orderForm: UntypedFormGroup;

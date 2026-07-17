@@ -22,7 +22,8 @@ import { ChartDataSets, ChartOptions, ChartType } from 'chart.js';
 import { Label } from 'ng2-charts';
 
 @Component({
-  templateUrl: 'dashboard.component.html'
+    templateUrl: 'dashboard.component.html',
+    standalone: false
 })
 export class DashboardComponent implements OnInit {
 

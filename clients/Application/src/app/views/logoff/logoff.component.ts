@@ -19,10 +19,10 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { Router, ActivatedRoute, ParamMap } from '@angular/router';
 
 @Component({
-  selector: 'app-logoff',
-  templateUrl: './logoff.component.html',
-  styles: [
-  ]
+    selector: 'app-logoff',
+    templateUrl: './logoff.component.html',
+    styles: [],
+    standalone: false
 })
 export class LogoffComponent implements OnInit {
 

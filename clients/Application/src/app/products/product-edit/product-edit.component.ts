@@ -23,10 +23,10 @@ import { Product } from '../models/product.interface';
 import { ProductService } from '../product.service';
 
 @Component({
-  selector: 'app-product-edit',
-  templateUrl: './product-edit.component.html',
-  styles: [
-  ]
+    selector: 'app-product-edit',
+    templateUrl: './product-edit.component.html',
+    styles: [],
+    standalone: false
 })
 export class ProductEditComponent implements OnInit {
 

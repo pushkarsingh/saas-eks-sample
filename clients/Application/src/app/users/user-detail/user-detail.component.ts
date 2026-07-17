@@ -18,10 +18,10 @@
 import { Component, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-user-detail',
-  templateUrl: './user-detail.component.html',
-  styles: [
-  ]
+    selector: 'app-user-detail',
+    templateUrl: './user-detail.component.html',
+    styles: [],
+    standalone: false
 })
 export class UserDetailComponent implements OnInit {
 

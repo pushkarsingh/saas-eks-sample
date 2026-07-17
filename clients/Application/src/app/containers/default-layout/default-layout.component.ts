@@ -23,8 +23,9 @@ import { AuthConfigurationService } from '../../views/auth/auth-configuration.se
 import { navItems } from '../../_nav';
 
 @Component({
-  selector: 'app-dashboard',
-  templateUrl: './default-layout.component.html'
+    selector: 'app-dashboard',
+    templateUrl: './default-layout.component.html',
+    standalone: false
 })
 export class DefaultLayoutComponent implements OnInit {
   public sidebarMinimized = false;

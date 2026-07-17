@@ -20,9 +20,10 @@ import { Router } from '@angular/router';
 import { ProductService } from '../product.service';
 
 @Component({
-  selector: 'app-product-create',
-  templateUrl: './product-create.component.html',
-  styles: [],
+    selector: 'app-product-create',
+    templateUrl: './product-create.component.html',
+    styles: [],
+    standalone: false
 })
 export class ProductCreateComponent implements OnInit {
   constructor(

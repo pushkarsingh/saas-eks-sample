@@ -20,10 +20,10 @@ import { Order } from '../models/order.interface';
 import { OrdersService } from '../orders.service';
 
 @Component({
-  selector: 'app-orders-list',
-  templateUrl: './orders-list.component.html',
-  styles: [
-  ]
+    selector: 'app-orders-list',
+    templateUrl: './orders-list.component.html',
+    styles: [],
+    standalone: false
 })
 export class OrdersListComponent implements OnInit {
   orders: Observable<Order[]>;

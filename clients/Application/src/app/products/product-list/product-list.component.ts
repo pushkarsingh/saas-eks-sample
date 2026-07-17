@@ -21,11 +21,12 @@ import { Product } from '../models/product.interface';
 import { ProductService } from '../product.service';
 
 @Component({
-  selector: 'app-product-list',
-  templateUrl: './product-list.component.html',
-  styles: [
-    'td > a { cursor: pointer; } '
-  ]
+    selector: 'app-product-list',
+    templateUrl: './product-list.component.html',
+    styles: [
+        'td > a { cursor: pointer; } '
+    ],
+    standalone: false
 })
 export class ProductListComponent implements OnInit {
   products: Observable<Product[]>;

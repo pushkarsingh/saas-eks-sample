@@ -22,10 +22,10 @@ import { User } from '../models/user';
 import { UsersService } from '../users.service';
 
 @Component({
-  selector: 'app-user-list',
-  templateUrl: './user-list.component.html',
-  styles: [
-  ]
+    selector: 'app-user-list',
+    templateUrl: './user-list.component.html',
+    styles: [],
+    standalone: false
 })
 export class UserListComponent implements OnInit {
   users: Observable<User[]>;

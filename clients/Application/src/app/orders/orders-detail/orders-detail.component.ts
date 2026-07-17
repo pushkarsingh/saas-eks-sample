@@ -24,9 +24,10 @@ import { OrderProduct } from '../models/orderproduct.interface';
 import { OrdersService } from '../orders.service';
 
 @Component({
-  selector: 'app-orders-detail',
-  templateUrl: './orders-detail.component.html',
-  styleUrls: [ './orders-detail.component.scss'  ]
+    selector: 'app-orders-detail',
+    templateUrl: './orders-detail.component.html',
+    styleUrls: ['./orders-detail.component.scss'],
+    standalone: false
 })
 export class OrdersDetailComponent implements OnInit {
   orderId$: Observable<string>;

@@ -20,10 +20,10 @@ import { UntypedFormBuilder, UntypedFormGroup, Validators } from '@angular/forms
 import { UsersService } from '../users.service';
 
 @Component({
-  selector: 'app-user-create',
-  templateUrl: './user-create.component.html',
-  styles: [
-  ]
+    selector: 'app-user-create',
+    templateUrl: './user-create.component.html',
+    styles: [],
+    standalone: false
 })
 export class UserCreateComponent implements OnInit {
   userForm: UntypedFormGroup;
