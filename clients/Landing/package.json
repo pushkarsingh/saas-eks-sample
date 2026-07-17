@@ -4,48 +4,45 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build --configuration production",
-    "test": "ng test",
-    "lint": "ng lint",
-    "e2e": "ng e2e"
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "16.2.12",
-    "@angular/cdk": "16.2.14",
-    "@angular/common": "16.2.12",
-    "@angular/compiler": "16.2.12",
-    "@angular/core": "16.2.12",
-    "@angular/forms": "16.2.12",
-    "@angular/localize": "16.2.12",
-    "@angular/platform-browser": "16.2.12",
-    "@angular/platform-browser-dynamic": "16.2.12",
-    "@angular/router": "16.2.12",
+    "@angular/animations": "17.3.12",
+    "@angular/cdk": "17.3.10",
+    "@angular/common": "17.3.12",
+    "@angular/compiler": "17.3.12",
+    "@angular/core": "17.3.12",
+    "@angular/forms": "17.3.12",
+    "@angular/localize": "17.3.12",
+    "@angular/platform-browser": "17.3.12",
+    "@angular/platform-browser-dynamic": "17.3.12",
+    "@angular/router": "17.3.12",
     "bootstrap": "4.6.0",
     "font-awesome": "^4.7.0",
     "is-svg": "^4.2.2",
-    "ngx-bootstrap": "11.0.2",
+    "ngx-bootstrap": "12.0.0",
     "rxjs": "7.8.1",
-    "ts-helpers": "^1.1.2",
-    "tslib": "^2.0.0",
-    "zone.js": "~0.13.3"
+    "tslib": "^2.6.2",
+    "zone.js": "~0.14.10"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "16.2.16",
-    "@angular/cli": "16.2.16",
-    "@angular/compiler-cli": "16.2.12",
-    "@angular/language-service": "16.2.12",
+    "@angular-devkit/build-angular": "17.3.17",
+    "@angular/cli": "17.3.17",
+    "@angular/compiler-cli": "17.3.12",
+    "@angular/language-service": "17.3.12",
     "@types/jasmine": "^3.6.6",
-    "@types/node": "^12.11.1",
+    "@types/node": "^18.19.0",
     "jasmine-core": "~3.7.0",
     "karma": "^6.3.2",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "~2.0.3",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "^1.5.0",
-    "typescript": "5.1.6"
+    "typescript": "5.4.5"
   },
   "engines": {
-    "node": ">= 12.13",
-    "npm": ">= 6"
+    "node": "^18.13.0 || >=20.9.0",
+    "npm": ">= 8"
   }
 }
