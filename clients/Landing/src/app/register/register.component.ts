@@ -16,7 +16,7 @@
  */
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { environment } from 'src/environments/environment';
 
 
@@ -25,12 +25,12 @@ import { environment } from 'src/environments/environment';
   templateUrl: './register.component.html'
 })
 export class RegisterComponent implements OnInit {
-  form: FormGroup;
+  form: UntypedFormGroup;
   submitting = false;
   error = false;
   success = false;
 
-  constructor(private fb: FormBuilder,
+  constructor(private fb: UntypedFormBuilder,
               private http: HttpClient) { }
 
   ngOnInit(): void {
