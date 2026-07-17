@@ -1,22 +1,24 @@
 <div class="animated fadeIn">
   <div class="row">
-    <div *ngFor="let tenant of data" class="col-sm-6 col-lg-3">
-      <div class="card text-white bg-info">
-        <div class="card-body pb-0">
-          <div class="text-value">{{tenant.tenantId}}</div>
-          <div>Total Orders: {{tenant.totalOrders}}</div>
-        </div>
-        <div class="chart-wrapper mt-3 mx-3" style="height:70px;">
-          <canvas baseChart class="chart"
-            [datasets]="tenant.dataSet"
-            [labels]="lineChart2Labels"
-            [options]="lineChart2Options"
-            [colors]="lineChart2Colours"
-            [legend]="lineChart2Legend"
+    @for (tenant of data; track tenant) {
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-info">
+          <div class="card-body pb-0">
+            <div class="text-value">{{tenant.tenantId}}</div>
+            <div>Total Orders: {{tenant.totalOrders}}</div>
+          </div>
+          <div class="chart-wrapper mt-3 mx-3" style="height:70px;">
+            <canvas baseChart class="chart"
+              [datasets]="tenant.dataSet"
+              [labels]="lineChart2Labels"
+              [options]="lineChart2Options"
+              [colors]="lineChart2Colours"
+              [legend]="lineChart2Legend"
             [chartType]="lineChart2Type"></canvas>
+          </div>
         </div>
       </div>
-    </div>
+    }
   </div><!--/.row-->
   <div class="card">
     <div class="card-body">
@@ -36,11 +38,11 @@
       </div><!--/.row-->
       <div class="chart-wrapper" style="height:300px;margin-top:40px;">
         <canvas baseChart class="chart"
-        [datasets]="mainChartData"
-        [labels]="mainChartLabels"
-        [options]="mainChartOptions"
-        [colors]="mainChartColours"
-        [legend]="mainChartLegend"
+          [datasets]="mainChartData"
+          [labels]="mainChartLabels"
+          [options]="mainChartOptions"
+          [colors]="mainChartColours"
+          [legend]="mainChartLegend"
         [chartType]="mainChartType"></canvas>
       </div>
     </div>
